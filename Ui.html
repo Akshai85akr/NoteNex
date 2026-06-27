@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NoteNex Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            background:
+                linear-gradient(135deg,
+                    #020617,
+                    #0f172a,
+                    #1e1b4b);
+
+            min-height: 100vh;
+
+            color: white;
+
+            overflow-x: hidden;
+
+            position: relative;
+        }
+
+        /* BACKGROUND */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            width: 450px;
+            height: 450px;
+
+            background: #4f46e5;
+
+            border-radius: 50%;
+
+            top: -180px;
+            left: -150px;
+
+            filter: blur(130px);
+
+            opacity: 0.45;
+
+            z-index: -1;
+        }
+
+        body::after {
+
+            content: "";
+
+            position: fixed;
+
+            width: 450px;
+            height: 450px;
+
+            background: #9333ea;
+
+            border-radius: 50%;
+
+            bottom: -180px;
+            right: -150px;
+
+            filter: blur(130px);
+
+            opacity: 0.4;
+
+            z-index: -1;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+
+            width: 100%;
+
+            padding: 22px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+        /* LOGO */
+
+        .logo {
+
+            font-size: 34px;
+            font-weight: 800;
+
+            background:
+                linear-gradient(90deg,
+                    #60a5fa,
+                    #a855f7);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* RIGHT */
+
+        .right-section {
+
+            display: flex;
+            align-items: center;
+
+            gap: 18px;
+
+            flex-wrap: wrap;
+        }
+
+        /* TIME */
+
+        .time-weather {
+
+            display: flex;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+        .small-box {
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            padding: 15px 22px;
+
+            border-radius: 18px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(15px);
+
+            min-width: 140px;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .small-box:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 0 25px rgba(99, 102, 241, 0.25);
+        }
+
+        .small-box h3 {
+
+            font-size: 18px;
+
+            margin-bottom: 5px;
+        }
+
+        .small-box p {
+
+            font-size: 13px;
+
+            opacity: 0.7;
+        }
+
+        /* PROFILE */
+
+        .profile-box {
+
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            padding: 12px 18px;
+
+            border-radius: 20px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(15px);
+
+            transition: 0.3s;
+        }
+
+        .profile-box:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 0 25px rgba(168, 85, 247, 0.25);
+        }
+
+        .profile-box img {
+
+            width: 60px;
+            height: 60px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            border:
+                3px solid #6366f1;
+        }
+
+        .profile-details h2 {
+
+            font-size: 18px;
+
+            margin-bottom: 3px;
+        }
+
+        .profile-details p {
+
+            font-size: 13px;
+
+            opacity: 0.7;
+        }
+
+        /* LOGOUT */
+
+        .logout-btn {
+
+            padding: 14px 22px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(90deg,
+                    #ef4444,
+                    #dc2626);
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 0 25px rgba(239, 68, 68, 0.3);
+        }
+
+        /* MAIN */
+
+        .container {
+
+            width: 92%;
+
+            margin: auto;
+
+            padding: 50px 0;
+        }
+
+        /* HERO */
+
+        .hero {
+
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+
+            font-size: 72px;
+            font-weight: 800;
+
+            line-height: 90px;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+
+            background:
+                linear-gradient(90deg,
+                    #60a5fa,
+                    #a855f7);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+
+            max-width: 850px;
+
+            line-height: 36px;
+
+            font-size: 18px;
+
+            opacity: 0.8;
+        }
+
+        /* GRID */
+
+        .grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 28px;
+        }
+
+        /* CARD */
+
+        .card {
+
+            position: relative;
+
+            padding: 35px;
+
+            border-radius: 28px;
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(18px);
+
+            cursor: pointer;
+
+            overflow: hidden;
+
+            transition: 0.35s;
+        }
+
+        .card::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            padding: 1px;
+
+            border-radius: 28px;
+
+            background:
+                linear-gradient(135deg,
+                    rgba(96, 165, 250, 0.5),
+                    rgba(168, 85, 247, 0.3),
+                    transparent);
+
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+
+            -webkit-mask-composite: xor;
+        }
+
+        .card:hover {
+
+            transform:
+                translateY(-10px);
+
+            box-shadow:
+                0 0 35px rgba(99, 102, 241, 0.28);
+
+            background:
+                rgba(255, 255, 255, 0.08);
+        }
+
+        /* ICON */
+
+        .icon-box {
+
+            width: 75px;
+            height: 75px;
+
+            border-radius: 22px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 30px;
+
+            margin-bottom: 25px;
+
+            background:
+                linear-gradient(135deg,
+                    #3b82f6,
+                    #8b5cf6);
+
+            box-shadow:
+                0 0 25px rgba(99, 102, 241, 0.35);
+        }
+
+        .card h2 {
+
+            font-size: 28px;
+
+            margin-bottom: 15px;
+        }
+
+        .card p {
+
+            font-size: 15px;
+
+            line-height: 30px;
+
+            opacity: 0.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            .topbar {
+
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .right-section {
+
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero h1 {
+
+                font-size: 48px;
+                line-height: 65px;
+            }
+
+            .hero p {
+
+                font-size: 16px;
+                line-height: 30px;
+            }
+
+            .small-box {
+
+                width: 100%;
+            }
+
+            .profile-box {
+
+                width: 100%;
+            }
+
+            .logout-btn {
+
+                width: 100%;
+            }
+
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="logo">
+
+            NoteNex
+
+        </div>
+
+        <div class="right-section">
+
+            <!-- TIME -->
+
+            <div class="time-weather">
+
+                <div class="small-box">
+
+                    <h3 id="time">
+
+                        00:00:00
+
+                    </h3>
+
+                    <p>
+
+                        Current Time
+
+                    </p>
+
+                </div>
+
+                <div class="small-box">
+
+                    <h3 id="date">
+
+                        Loading...
+
+                    </h3>
+
+                    <p>
+
+                        Today's Date
+
+                    </p>
+
+                </div>
+
+                <div class="small-box">
+                    <h3 id="weatherTemp">Loading...</h3>
+                    <p id="weatherLocation">Fetching Location...</p>
+                </div>
+
+            </div>
+
+            <!-- PROFILE -->
+
+            <div class="profile-box">
+
+                <img id="profilePic" src="https://via.placeholder.com/60">
+                <div class="profile-details">
+
+                    <h2 id="username">
+
+                        NoteNex User
+
+                    </h2>
+
+                    <p id="useremail">
+
+                        student@gmail.com
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- LOGOUT -->
+
+            <button class="logout-btn" onclick="logoutUser()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <h1>
+
+                Future Of<br>
+
+                <span>Smart Education</span>
+
+            </h1>
+
+            <p>
+
+                NoteNex is a futuristic educational
+                platform designed for students to access
+                AI tools, smart learning systems,
+                college communities, event discovery,
+                notes sharing and modern educational
+                experiences.
+
+            </p>
+
+        </div>
+
+        <!-- GRID -->
+
+        <div class="grid">
+
+            <!-- STUDY -->
+
+            <div class="card" onclick="openPage('study.html')">
+
+                <div class="icon-box">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <h2>
+
+                    Study Section
+
+                </h2>
+
+                <p>
+
+                    Access educational resources,
+                    learning materials and smart
+                    study tools for students.
+
+                </p>
+
+            </div>
+
+            <!-- NOTES -->
+
+            <div class="card" onclick="openPage('noteup.html')">
+
+                <div class="icon-box">
+
+                    <i class="fa-solid fa-file-arrow-up"></i>
+
+                </div>
+
+                <h2>
+
+                    Notes Upload
+
+                </h2>
+
+                <p>
+
+                    Upload, download and share
+                    study notes with students
+                    across colleges.
+
+                </p>
+
+            </div>
+
+            <!-- EVENTS -->
+
+            <div class="card" onclick="openPage('event.html')">
+
+                <div class="icon-box">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                </div>
+
+                <h2>
+
+                    Event Finder
+
+                </h2>
+
+                <p>
+
+                    Discover hackathons,
+                    seminars, workshops and
+                    college events easily.
+
+                </p>
+
+            </div>
+
+            <!-- AI -->
+
+            <div class="card" onclick="openPage('chatbot.html')">
+
+                <div class="icon-box">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <h2>
+
+                    OpenAI Assistant
+
+                </h2>
+
+                <p>
+
+                    AI powered chatbot for
+                    coding help, projects,
+                    studies and guidance.
+
+                </p>
+
+            </div>
+
+            <!-- CHAT -->
+
+            <div class="card" onclick="openPage('collegechat.html')">
+
+                <div class="icon-box">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                </div>
+
+                <h2>
+
+                    College Chat
+
+                </h2>
+
+                <p>
+
+                    Communicate with students
+                    through real-time college
+                    wise discussion system.
+
+                </p>
+
+            </div>
+
+            <!-- FINDER -->
+
+            <div class="card" onclick="openPage('collegefinder.html')">
+
+                <div class="icon-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+                <h2>
+
+                    College Finder
+
+                </h2>
+
+                <p>
+
+                    Search and discover
+                    colleges based on courses,
+                    location and rankings.
+
+                </p>
+
+            </div>
+
+            <!-- AI TOOLS -->
+
+            <div class="card" onclick="openPage('aitools.html')">
+
+                <div class="icon-box">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+                <h2>
+
+                    AI Tools
+
+                </h2>
+
+                <p>
+
+                    Advanced AI productivity
+                    tools for projects,
+                    presentations and coding.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* TIME */
+        function updateTime() {
+            const now = new Date();
+
+            document.getElementById("time").innerText =
+                now.toLocaleTimeString();
+
+            document.getElementById("date").innerText =
+                now.toDateString();
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        /* OPEN PAGE */
+        function openPage(page) {
+            window.location.href = page;
+        }
+
+        /* LOGOUT */
+        function logoutUser() {
+
+            localStorage.removeItem("username");
+            localStorage.removeItem("email");
+            localStorage.removeItem("userName");
+            localStorage.removeItem("userEmail");
+
+            window.location.href = "index.html";
+        }
+
+        /* LOAD USER DATA */
+        /* LOAD USER DATA */
+
+        window.addEventListener("DOMContentLoaded", () => {
+
+            const userName =
+                localStorage.getItem("userName") ||
+                localStorage.getItem("username") ||
+                "User";
+
+            const userEmail =
+                localStorage.getItem("email") ||
+                localStorage.getItem("userEmail") ||
+                "No Email";
+
+            document.getElementById("username").textContent = userName;
+            document.getElementById("useremail").textContent = userEmail;
+
+            document.getElementById("profilePic").src =
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=6366f1&color=fff`;
+
+        });
+        async function loadWeather() {
+
+            if (!navigator.geolocation) {
+                document.getElementById("weatherTemp").innerText = "N/A";
+                document.getElementById("weatherLocation").innerText = "Location Disabled";
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    try {
+
+                        const weatherResponse = await fetch(
+                            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`
+                        );
+
+                        const weatherData = await weatherResponse.json();
+
+                        document.getElementById("weatherTemp").innerText =
+                            `${weatherData.current.temperature_2m}°C`;
+
+                        const geoResponse = await fetch(
+                            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+                        );
+
+                        const geoData = await geoResponse.json();
+
+                        const district =
+                            geoData.address.county ||
+                            geoData.address.state_district ||
+                            "";
+
+                        const state =
+                            geoData.address.state ||
+                            "";
+
+                        document.getElementById("weatherLocation").innerText =
+                            district
+                                ? `${district}, ${state}`
+                                : state;
+
+                    } catch (error) {
+
+                        document.getElementById("weatherTemp").innerText = "N/A";
+                        document.getElementById("weatherLocation").innerText = "Weather Error";
+                    }
+                },
+
+                () => {
+
+                    document.getElementById("weatherTemp").innerText = "N/A";
+                    document.getElementById("weatherLocation").innerText = "Location Denied";
+
+                }
+            );
+        }
+
+        loadWeather();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyNova College Finder</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #020617, #0f172a, #1e1b4b);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, .05);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 50px 8%;
+        }
+
+        .hero h1 {
+            font-size: 70px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero span {
+            background: linear-gradient(90deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 800px;
+            line-height: 32px;
+            opacity: .8;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0 8%;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, .05);
+            padding: 25px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .stat-card i {
+            font-size: 35px;
+            margin-bottom: 10px;
+            color: #8b5cf6;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            padding: 0 8%;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 16px;
+            border: none;
+            outline: none;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .08);
+            color: white;
+        }
+
+        option {
+            background: #0f172a;
+        }
+
+        /* TRENDING */
+
+        .section-title {
+            padding: 0 8%;
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        .trending {
+            padding: 0 8%;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .tag {
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 30px;
+        }
+
+        /* COLLEGE GRID */
+
+        .college-grid {
+            padding: 0 8% 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .05);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .08);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(99, 102, 241, .3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .content h2 {
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #facc15;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            margin-bottom: 10px;
+            opacity: .85;
+        }
+
+        .departments {
+            margin: 15px 0;
+            font-size: 14px;
+            opacity: .8;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .save-btn,
+        .view-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .view-btn {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            color: white;
+        }
+
+        .save-btn {
+            background: rgba(255, 255, 255, .08);
+            color: white;
+        }
+
+        /* COMPARE */
+
+        .compare {
+            margin: 40px 8%;
+            padding: 30px;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .compare select {
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .08);
+            color: white;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:900px) {
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            StudyNova
+        </div>
+
+        <div class="nav-buttons">
+
+            <button class="btn">
+                Dashboard
+            </button>
+
+            <button class="btn">
+                Saved Colleges
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="hero">
+
+        <h1>
+            <span>College Finder</span>
+        </h1>
+
+        <p>
+            Discover top colleges, compare institutions,
+            explore departments, placement records,
+            campus facilities and student reviews.
+        </p>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-building-columns"></i>
+            <h2>5000+</h2>
+            <p>Colleges</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h2>200+</h2>
+            <p>Courses</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-users"></i>
+            <h2>1M+</h2>
+            <p>Students</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-star"></i>
+            <h2>50K+</h2>
+            <p>Reviews</p>
+        </div>
+
+    </div>
+
+    <div class="filters">
+
+        <input type="text" placeholder="Search College...">
+
+        <select>
+            <option>All States</option>
+            <option>Kerala</option>
+            <option>Tamil Nadu</option>
+            <option>Karnataka</option>
+            <option>Maharashtra</option>
+        </select>
+
+        <select>
+            <option>All Courses</option>
+            <option>B.Tech</option>
+            <option>MBA</option>
+            <option>MCA</option>
+            <option>BCA</option>
+        </select>
+
+        <select>
+            <option>All Types</option>
+            <option>Government</option>
+            <option>Private</option>
+            <option>Autonomous</option>
+        </select>
+
+    </div>
+
+    <h2 class="section-title">
+        🔥 Trending Colleges
+    </h2>
+
+    <div class="trending">
+
+        <div class="tag">IIT Madras</div>
+        <div class="tag">NIT Calicut</div>
+        <div class="tag">CUSAT</div>
+        <div class="tag">GEC Kozhikode</div>
+        <div class="tag">IIT Bombay</div>
+
+    </div>
+
+    <div class="college-grid">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585">
+
+            <div class="content">
+
+                <h2>NIT Calicut</h2>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐ 4.8
+                </div>
+
+                <div class="info">
+                    📍 Kozhikode, Kerala
+                </div>
+
+                <div class="info">
+                    🏆 NIRF Rank #23
+                </div>
+
+                <div class="info">
+                    💼 Placement: 92%
+                </div>
+
+                <div class="info">
+                    💰 Avg Package: ₹9.5 LPA
+                </div>
+
+                <div class="departments">
+                    CSE • ECE • ME • CE • EEE
+                </div>
+
+                <div class="buttons">
+
+                    <button class="view-btn">
+                        View Details
+                    </button>
+
+                    <button class="save-btn">
+                        Save
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1">
+
+            <div class="content">
+
+                <h2>CUSAT</h2>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐ 4.7
+                </div>
+
+                <div class="info">
+                    📍 Kochi, Kerala
+                </div>
+
+                <div class="info">
+                    🏆 NAAC A++
+                </div>
+
+                <div class="info">
+                    💼 Placement: 88%
+                </div>
+
+                <div class="info">
+                    💰 Avg Package: ₹8.1 LPA
+                </div>
+
+                <div class="departments">
+                    CSE • IT • MCA • MBA
+                </div>
+
+                <div class="buttons">
+
+                    <button class="view-btn">
+                        View Details
+                    </button>
+
+                    <button class="save-btn">
+                        Save
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="compare">
+
+        <h2>
+            ⚖ Compare Colleges
+        </h2>
+
+        <div class="compare-grid">
+
+            <select>
+                <option>NIT Calicut</option>
+                <option>CUSAT</option>
+                <option>GEC Kozhikode</option>
+            </select>
+
+            <select>
+                <option>IIT Madras</option>
+                <option>IIT Bombay</option>
+                <option>NIT Trichy</option>
+            </select>
+
+            <button class="btn">
+                Compare
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

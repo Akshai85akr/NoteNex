@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyNova College Chat</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background:
+                linear-gradient(135deg,
+                    #020617,
+                    #0f172a,
+                    #1e1b4b);
+            color: white;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* MAIN */
+
+        .main {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            height: calc(100vh - 75px);
+        }
+
+        /* LEFT SIDEBAR */
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.04);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            margin-bottom: 10px;
+        }
+
+        .community {
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .community:hover {
+            background: rgba(99, 102, 241, .3);
+        }
+
+        .channel {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            opacity: .8;
+        }
+
+        .channel:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        /* CHAT AREA */
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* CHAT HEADER */
+
+        .chat-header {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .chat-sub {
+            font-size: 13px;
+            opacity: .7;
+            margin-top: 5px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .header-btn {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .08);
+            color: white;
+            cursor: pointer;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        .message {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .msg-card {
+            background: rgba(255, 255, 255, .05);
+            padding: 15px;
+            border-radius: 18px;
+            max-width: 600px;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .msg-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .msg-time {
+            font-size: 11px;
+            opacity: .6;
+            margin-bottom: 8px;
+        }
+
+        /* INPUT */
+
+        .chat-input {
+            padding: 18px;
+            background: rgba(255, 255, 255, .04);
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .08);
+            color: white;
+            cursor: pointer;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .08);
+            color: white;
+        }
+
+        .send-btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel {
+            background: rgba(255, 255, 255, .04);
+            border-left: 1px solid rgba(255, 255, 255, .08);
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .widget {
+            background: rgba(255, 255, 255, .05);
+            padding: 18px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .widget h3 {
+            margin-bottom: 15px;
+        }
+
+        .member {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .event {
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .05);
+            margin-bottom: 10px;
+        }
+
+        .file {
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .05);
+            margin-bottom: 10px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:1100px) {
+
+            .main {
+                grid-template-columns: 250px 1fr;
+            }
+
+            .right-panel {
+                display: none;
+            }
+
+        }
+
+        @media(max-width:800px) {
+
+            .main {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .chat-title {
+                font-size: 18px;
+            }
+
+        }
+    </style>
+     <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            StudyNova Chat
+        </div>
+
+        <div class="user-box">
+            <div class="user-avatar">A</div>
+            <div>
+                <div>Akshi</div>
+                <small>Student</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <!-- LEFT -->
+
+        <div class="sidebar">
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Community">
+            </div>
+
+            <div class="section">
+
+                <div class="section-title">
+                    COLLEGES
+                </div>
+
+                <div class="community">
+                    🏫 GEC Kozhikode
+                </div>
+
+                <div class="community">
+                    🏫 CUSAT
+                </div>
+
+                <div class="community">
+                    🏫 NIT Calicut
+                </div>
+
+                <div class="community">
+                    🏫 IIT Madras
+                </div>
+
+            </div>
+
+            <div class="section">
+
+                <div class="section-title">
+                    CHANNELS
+                </div>
+
+                <div class="channel"># General</div>
+                <div class="channel"># CSE</div>
+                <div class="channel"># ECE</div>
+                <div class="channel"># Events</div>
+                <div class="channel"># Placements</div>
+
+            </div>
+
+        </div>
+
+        <!-- CENTER -->
+
+        <div class="chat-area">
+
+            <div class="chat-header">
+
+                <div>
+                    <div class="chat-title">
+                        🏫 GEC Kozhikode Community
+                    </div>
+
+                    <div class="chat-sub">
+                        124 Online • 4,523 Members
+                    </div>
+                </div>
+
+                <div class="header-buttons">
+
+                    <button class="header-btn">
+                        Events
+                    </button>
+
+                    <button class="header-btn">
+                        Files
+                    </button>
+
+                    <button class="header-btn">
+                        Announcements
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="messages" id="messages">
+
+                <div class="message">
+
+                    <div class="avatar">A</div>
+
+                    <div class="msg-card">
+
+                        <div class="msg-name">
+                            Akshi
+                        </div>
+
+                        <div class="msg-time">
+                            Today 10:00 AM
+                        </div>
+
+                        Hi everyone 👋
+
+                    </div>
+
+                </div>
+
+                <div class="message">
+
+                    <div class="avatar">M</div>
+
+                    <div class="msg-card">
+
+                        <div class="msg-name">
+                            Meera
+                        </div>
+
+                        <div class="msg-time">
+                            Today 10:05 AM
+                        </div>
+
+                        Anyone attending tomorrow's workshop?
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="chat-input">
+
+                <button class="icon-btn">😀</button>
+
+                <button class="icon-btn">📎</button>
+
+                <button class="icon-btn">🎤</button>
+
+                <input type="text" id="msgInput" placeholder="Type your message...">
+
+                <button class="send-btn" onclick="sendMessage()">
+
+                    Send
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="right-panel">
+
+            <div class="widget">
+
+                <h3>🟢 Online Members</h3>
+
+                <div class="member">
+                    <div class="status"></div>
+                    Akshi
+                </div>
+
+                <div class="member">
+                    <div class="status"></div>
+                    Meera
+                </div>
+
+                <div class="member">
+                    <div class="status"></div>
+                    Rahul
+                </div>
+
+                <div class="member">
+                    <div class="status"></div>
+                    Arjun
+                </div>
+
+            </div>
+
+            <div class="widget">
+
+                <h3>📅 Upcoming Events</h3>
+
+                <div class="event">
+                    AI Workshop - July 15
+                </div>
+
+                <div class="event">
+                    Hackathon - July 20
+                </div>
+
+                <div class="event">
+                    Placement Drive - July 25
+                </div>
+
+            </div>
+
+            <div class="widget">
+
+                <h3>📁 Shared Files</h3>
+
+                <div class="file">
+                    CN Notes.pdf
+                </div>
+
+                <div class="file">
+                    DS Lab Manual.pdf
+                </div>
+
+                <div class="file">
+                    Placement Guide.pdf
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function sendMessage() {
+
+            const input =
+                document.getElementById("msgInput");
+
+            if (input.value.trim() === "") return;
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.innerHTML += `
+
+<div class="message">
+
+<div class="avatar">A</div>
+
+<div class="msg-card">
+
+<div class="msg-name">
+Akshi
+</div>
+
+<div class="msg-time">
+Now
+</div>
+
+${input.value}
+
+</div>
+
+</div>
+
+`;
+
+            input.value = "";
+
+            messages.scrollTop =
+                messages.scrollHeight;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

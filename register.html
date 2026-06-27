@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteNex Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow-y: auto;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 35%, #020617 100%);
+            position: relative;
+            padding: 30px;
+            color: white;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#3b82f6, #8b5cf6);
+            border-radius: 20px;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            border-radius: 18px;
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+        }
+
+        .back-btn i {
+            color: #60a5fa;
+        }
+
+        /* BACKGROUND ANIMATION */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.18));
+            animation: float 12s infinite ease-in-out;
+            filter: blur(4px);
+        }
+
+        .circle:nth-child(1) {
+            width: 320px;
+            height: 320px;
+            top: -120px;
+            left: -120px;
+        }
+
+        .circle:nth-child(2) {
+            width: 260px;
+            height: 260px;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 220px;
+            height: 220px;
+            top: 60%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 180px;
+            height: 180px;
+            top: 15%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-35px) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(360deg);
+            }
+        }
+
+        /* MAIN CONTAINER */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            padding: 80px 0;
+        }
+
+        .left-side {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 54px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #60a5fa, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .left-side h1 {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 90px;
+        }
+
+        .left-side h1 span {
+            background: linear-gradient(45deg, #60a5fa, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .register-container {
+            width: 500px;
+            padding: 45px;
+            border-radius: 35px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.55), 0 0 50px rgba(59, 130, 246, 0.15);
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        /* INPUT FIELDS */
+        .input-box {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 18px;
+            padding-right: 55px;
+            border: none;
+            outline: none;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            border: 1px solid rgba(96, 165, 250, 0.6);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+        }
+
+        .input-box input::placeholder {
+            color: #cbd5e1;
+        }
+
+        /* FIXED ICON CENTERING */
+        .input-box i {
+            position: absolute;
+            top: 28px;
+            right: 18px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transform: translateY(-50%);
+        }
+
+        .note {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .error {
+            display: none;
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* ACTION BUTTON */
+        .register-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.35);
+        }
+
+        .login-link {
+            margin-top: 28px;
+            text-align: center;
+            color: #d5def0;
+        }
+
+        .login-link a {
+            color: #8db7ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* MEDIA QUERIES */
+        @media(max-width: 1100px) {
+            body {
+                padding: 20px;
+            }
+
+            .main-container {
+                flex-direction: column;
+                width: 100%;
+                padding-top: 100px;
+                padding-bottom: 50px;
+                gap: 50px;
+            }
+
+            .left-side,
+            .register-container {
+                width: 100%;
+                max-width: 600px;
+            }
+
+            .left-side {
+                text-align: center;
+            }
+
+            .left-side h1 {
+                font-size: 55px;
+                line-height: 70px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <a href="index.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="bg-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="main-container">
+
+        <div class="left-side">
+            <div class="logo">NoteNex</div>
+            <h1>Future Of<br>Smart <span>Education</span></h1>
+        </div>
+
+        <div class="register-container">
+            <div class="form-title">REGISTER</div>
+
+            <div class="input-box">
+                <input type="text" id="username" placeholder="Enter Username">
+                <i class="fa-solid fa-user"></i>
+                <div class="note">Username only supports small letters (a-z)</div>
+                <div class="error" id="usernameError"></div>
+            </div>
+
+            <div class="input-box">
+                <input type="email" id="email" placeholder="Enter Email">
+                <i class="fa-solid fa-envelope"></i>
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="password" placeholder="Enter Password">
+                <i class="fa-solid fa-eye" id="eye"></i>
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                <i class="fa-solid fa-eye" id="confirmEye"></i>
+                <div class="error" id="confirmError"></div>
+            </div>
+
+            <button class="register-btn" onclick="registerUser()">Create Account</button>
+
+            <div class="login-link">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+    <script type="module">
+
+        /* PASSWORD HIDDEN/VISIBILITY TOGGLES */
+        const passwordField = document.getElementById("password");
+        const eyeIcon = document.getElementById("eye");
+
+        eyeIcon.onclick = () => {
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                eyeIcon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                passwordField.type = "password";
+                eyeIcon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        };
+
+        const confirmPasswordField = document.getElementById("confirmPassword");
+        const confirmEyeIcon = document.getElementById("confirmEye");
+
+        confirmEyeIcon.onclick = () => {
+            if (confirmPasswordField.type === "password") {
+                confirmPasswordField.type = "text";
+                confirmEyeIcon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                confirmPasswordField.type = "password";
+                confirmEyeIcon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        };
+
+        /* REALTIME INPUT FILTER FOR SMALL LETTERS ONLY */
+        document.getElementById("username").addEventListener("input", function () {
+            this.value = this.value.replace(/[^a-z]/g, '');
+        });
+
+        /* EXPAND REGISTER TO GLOBAL SCOPE FOR ONCLICK HANDLER */
+        window.registerUser = async function () {
+            const btn = document.querySelector(".register-btn");
+            btn.disabled = true;
+            btn.innerText = "Sending OTP...";
+            let username = document.getElementById("username").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let passwordValue = document.getElementById("password").value.trim();
+            let confirmValue = document.getElementById("confirmPassword").value.trim();
+
+            let usernameError = document.getElementById("usernameError");
+            let emailError = document.getElementById("emailError");
+            let passwordError = document.getElementById("passwordError");
+            let confirmError = document.getElementById("confirmError");
+
+            /* RESET FORM STATE */
+            document.querySelectorAll(".error").forEach(error => {
+                error.style.display = "none";
+            });
+
+            /* VALIDATIONS */
+            if (username === "") {
+                usernameError.innerText = "Username is required";
+                usernameError.style.display = "block";
+                btn.disabled = false;
+                btn.innerText = "Create Account";
+                return;
+            }
+
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === "") {
+                emailError.innerText = "Email is required";
+                emailError.style.display = "block";
+                btn.disabled = false;
+                btn.innerText = "Create Account";
+                return;
+            }
+            if (!email.match(emailPattern)) {
+                emailError.innerText = "Enter a valid email address";
+                emailError.style.display = "block";
+                btn.disabled = false;
+                btn.innerText = "Create Account";
+                return;
+            }
+
+            if (passwordValue === "") {
+                passwordError.innerText = "Password is required";
+                passwordError.style.display = "block";
+                btn.disabled = false;
+                btn.innerText = "Create Account";
+                return;
+            }
+            let strongPassword =
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+            if (!strongPassword.test(passwordValue)) {
+                passwordError.innerText =
+                    "Password must contain uppercase, lowercase, number and special character";
+                passwordError.style.display = "block";
+                btn.disabled = false;
+                btn.innerText = "Create Account";
+                return;
+            }
+            if (confirmValue === "") {
+                confirmError.innerText = "Confirm password required";
+                confirmError.style.display = "block";
+                btn.disabled = false;
+                btn.innerText = "Create Account";
+                return;
+            }
+            if (passwordValue !== confirmValue) {
+                confirmError.innerText = "Passwords do not match";
+                confirmError.style.display = "block";
+                btn.disabled = false;
+                btn.innerText = "Create Account";
+                return;
+            }
+
+            try {
+
+
+                /* GENERATE OTP AUTH SYSTEM */
+                let otp = Math.floor(100000 + Math.random() * 900000);
+                localStorage.setItem("studyNovaOTP", otp);
+                localStorage.setItem("otpTime", Date.now());
+                localStorage.setItem("userName", username);
+                localStorage.setItem("username", username);
+                localStorage.setItem("userEmail", email);
+                localStorage.setItem("userPassword", passwordValue);
+                emailjs.init("VOd5GUhG9C-NQ_WsJ");
+
+                await emailjs.send(
+                    "service_3y2keah",
+                    "template_386bsje",
+                    {
+                        email: email,
+                        otp: otp
+                    }
+                );
+
+                alert("OTP Sent Successfully");
+
+                window.location.href = "otp.html";
+
+            } catch (error) {
+                btn.disabled = false;
+                btn.innerText = "Create Account";
+                console.error(error);
+                if (error.code === "auth/email-already-in-use") {
+                    emailError.innerText = "Email already registered";
+                } else if (error.code === "auth/invalid-email") {
+                    emailError.innerText = "Invalid email address";
+                } else if (error.code === "auth/weak-password") {
+                    passwordError.innerText = "Weak password configuration";
+                } else {
+                    emailError.innerText = "Registration/OTP delivery failed";
+                }
+                emailError.style.display = "block";
+            }
+        };
+    </script>
+</body>
+
+</html>

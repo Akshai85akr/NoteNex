@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NoteNex Workspace</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            background:
+                linear-gradient(135deg,
+                    #020617,
+                    #0f172a,
+                    #1e1b4b);
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            color: white;
+
+            position: relative;
+        }
+
+        /* BACKGROUND */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            width: 450px;
+            height: 450px;
+
+            background: #4f46e5;
+
+            border-radius: 50%;
+
+            top: -180px;
+            left: -140px;
+
+            filter: blur(130px);
+
+            opacity: 0.45;
+
+            z-index: -1;
+        }
+
+        body::after {
+
+            content: "";
+
+            position: fixed;
+
+            width: 450px;
+            height: 450px;
+
+            background: #9333ea;
+
+            border-radius: 50%;
+
+            bottom: -180px;
+            right: -140px;
+
+            filter: blur(130px);
+
+            opacity: 0.4;
+
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+
+            width: 100%;
+
+            padding: 22px 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(20px);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+        .logo {
+
+            font-size: 34px;
+            font-weight: 800;
+
+            background:
+                linear-gradient(90deg,
+                    #60a5fa,
+                    #a855f7);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+
+            display: flex;
+            align-items: center;
+
+            gap: 18px;
+        }
+
+        .time-box {
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            padding: 14px 22px;
+
+            border-radius: 18px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            text-align: center;
+        }
+
+        .time-box h3 {
+
+            font-size: 20px;
+        }
+
+        .time-box p {
+
+            font-size: 12px;
+
+            opacity: 0.7;
+        }
+
+        .back-btn {
+
+            padding: 14px 22px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(90deg,
+                    #3b82f6,
+                    #8b5cf6);
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 0 25px rgba(99, 102, 241, 0.35);
+        }
+
+        /* MAIN */
+
+        .container {
+
+            width: 92%;
+
+            margin: auto;
+
+            padding: 45px 0;
+        }
+
+        .hero {
+
+            margin-bottom: 45px;
+        }
+
+        .hero h1 {
+
+            font-size: 72px;
+            font-weight: 800;
+
+            line-height: 90px;
+
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+
+            background:
+                linear-gradient(90deg,
+                    #60a5fa,
+                    #a855f7);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+
+            max-width: 850px;
+
+            font-size: 17px;
+
+            line-height: 34px;
+
+            opacity: 0.8;
+        }
+
+        /* GRID */
+
+        .main-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr;
+
+            gap: 28px;
+        }
+
+        /* PDF */
+
+        .pdf-section {
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 30px;
+
+            padding: 30px;
+
+            backdrop-filter: blur(18px);
+        }
+
+        .section-title {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+
+            font-size: 32px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .pdf-buttons {
+
+            display: flex;
+
+            gap: 15px;
+        }
+
+        .upload-btn,
+        .full-btn,
+        .remove-btn {
+
+            padding: 14px 22px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .upload-btn,
+        .full-btn {
+
+            background:
+                linear-gradient(90deg,
+                    #3b82f6,
+                    #8b5cf6);
+        }
+
+        .remove-btn {
+
+            background:
+                linear-gradient(90deg,
+                    #ef4444,
+                    #dc2626);
+        }
+
+        .pdf-viewer {
+
+            width: 100%;
+            height: 700px;
+
+            border: none;
+
+            border-radius: 22px;
+
+            background: white;
+        }
+
+        /* SIDE */
+
+        .side-panel {
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 28px;
+        }
+
+        .card {
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 28px;
+
+            padding: 28px;
+
+            backdrop-filter: blur(18px);
+        }
+
+        .card h2 {
+
+            font-size: 28px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        /* NOTES */
+
+        .note-textarea {
+
+            width: 100%;
+            height: 120px;
+
+            padding: 18px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            resize: none;
+
+            font-size: 15px;
+
+            margin-bottom: 18px;
+        }
+
+        .add-btn {
+
+            padding: 14px 22px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(90deg,
+                    #3b82f6,
+                    #8b5cf6);
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            margin-bottom: 20px;
+        }
+
+        .notes-list {
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 15px;
+        }
+
+        .note {
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            padding: 14px;
+
+            border-radius: 16px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .note textarea {
+
+            width: 100%;
+            height: 65px;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            color: white;
+
+            resize: none;
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+        }
+
+        .note-toolbar {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .note-toolbar button {
+
+            padding: 8px 12px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+        /* STUDY PROGRESS */
+
+        .progress-card {
+
+            text-align: center;
+        }
+
+        .progress-circle {
+
+            position: relative;
+
+            width: 180px;
+            height: 180px;
+
+            margin: auto;
+
+            margin-bottom: 25px;
+        }
+
+        .progress-circle svg {
+
+            transform: rotate(-90deg);
+        }
+
+        .bg-circle {
+
+            fill: none;
+
+            stroke:
+                rgba(255, 255, 255, 0.08);
+
+            stroke-width: 12;
+        }
+
+        .progress-ring {
+
+            fill: none;
+
+            stroke: #8b5cf6;
+
+            stroke-width: 12;
+
+            stroke-linecap: round;
+
+            stroke-dasharray: 452;
+
+            stroke-dashoffset: 126;
+
+            transition: 1s;
+        }
+
+        .progress-value {
+
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%);
+        }
+
+        .progress-value h1 {
+
+            font-size: 38px;
+        }
+
+        .progress-stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+        }
+
+        .stat-box {
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            padding: 14px;
+
+            border-radius: 16px;
+        }
+
+        /* FLOAT TIMER */
+
+        .timer-wrapper {
+
+            position: fixed;
+
+            left: 25px;
+            bottom: 25px;
+
+            z-index: 1000;
+        }
+
+        .timer-float {
+
+            width: 72px;
+            height: 72px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(135deg,
+                    #3b82f6,
+                    #8b5cf6);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 30px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 35px rgba(99, 102, 241, 0.4);
+        }
+
+        .timer-popup {
+
+            position: absolute;
+
+            bottom: 90px;
+            left: 0;
+
+            width: 320px;
+
+            background:
+                rgba(15, 23, 42, 0.96);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 28px;
+
+            padding: 22px;
+
+            backdrop-filter: blur(20px);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transform:
+                translateY(20px);
+
+            transition: 0.35s;
+        }
+
+        .timer-wrapper:hover .timer-popup {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            transform:
+                translateY(0);
+        }
+
+        .timer-input {
+
+            width: 100%;
+
+            padding: 18px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            font-size: 24px;
+
+            text-align: center;
+
+            margin-bottom: 18px;
+        }
+
+        .timer-display {
+
+            font-size: 58px;
+            font-weight: 700;
+
+            text-align: center;
+
+            margin: 25px 0;
+        }
+
+        .timer-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .timer-grid button {
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+        .timer-buttons {
+
+            display: flex;
+            justify-content: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .timer-buttons button {
+
+            padding: 13px 18px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(90deg,
+                    #3b82f6,
+                    #8b5cf6);
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        /* FLOAT CALCULATOR */
+
+        .calc-wrapper {
+
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            z-index: 1000;
+        }
+
+        .calc-float {
+
+            width: 72px;
+            height: 72px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(135deg,
+                    #3b82f6,
+                    #8b5cf6);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 30px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 35px rgba(99, 102, 241, 0.4);
+        }
+
+        .calculator-popup {
+
+            position: absolute;
+
+            bottom: 90px;
+            right: 0;
+
+            width: 320px;
+
+            background:
+                rgba(15, 23, 42, 0.96);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 28px;
+
+            padding: 22px;
+
+            backdrop-filter: blur(20px);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transform:
+                translateY(20px);
+
+            transition: 0.35s;
+        }
+
+        .calc-wrapper:hover .calculator-popup {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            transform:
+                translateY(0);
+        }
+
+        .calc-screen {
+
+            width: 100%;
+
+            padding: 18px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            font-size: 22px;
+
+            text-align: right;
+
+            margin-bottom: 18px;
+        }
+
+        .calc-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+        }
+
+        .calc-grid button {
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+        .study-monitor {
+
+            margin-top: 18px;
+
+            padding: 16px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border-radius: 18px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .monitor-item {
+
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 14px;
+        }
+
+        .monitor-bar {
+
+            width: 100%;
+            height: 10px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+        .monitor-fill {
+
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    #3b82f6,
+                    #8b5cf6);
+        }
+
+        @media(max-width:1100px) {
+
+            .main-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+
+            NoteNex
+
+        </div>
+
+        <div class="nav-right">
+
+            <div class="time-box">
+
+                <h3 id="time">
+
+                    00:00:00
+
+                </h3>
+
+                <p>
+
+                    Current Time
+
+                </p>
+
+            </div>
+
+            <button class="back-btn" onclick="window.location.href='Ui.html'">
+
+                ← Dashboard
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <div class="hero">
+
+            <h1>
+
+                Smart <span>Study Workspace</span>
+
+            </h1>
+
+            <p>
+
+                NoteNex Workspace helps students
+                read PDFs, create notes and use
+                smart study tools in a futuristic
+                learning environment.
+
+            </p>
+
+        </div>
+
+        <div class="main-grid">
+
+            <!-- PDF -->
+
+            <div class="pdf-section">
+
+                <div class="section-title">
+
+                    <h2>
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        PDF Reader
+
+                    </h2>
+
+                    <div class="pdf-buttons">
+
+                        <label class="upload-btn">
+
+                            Upload PDF
+
+                            <input type="file" hidden accept=".pdf" onchange="loadPDF(event)">
+
+                        </label>
+
+                        <button class="full-btn" onclick="fullscreenPDF()">
+
+                            Full Screen
+
+                        </button>
+
+                        <button class="remove-btn" onclick="removePDF()">
+
+                            Remove PDF
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <iframe id="pdfViewer" class="pdf-viewer">
+
+                </iframe>
+
+            </div>
+
+            <!-- SIDE -->
+
+            <div class="side-panel">
+
+                <!-- NOTES -->
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-note-sticky"></i>
+
+                        Quick Notes
+
+                    </h2>
+
+                    <textarea id="noteInput" class="note-textarea" placeholder="Write your note...">
+
+</textarea>
+
+                    <button class="add-btn" onclick="addNote()">
+
+                        Add Note
+
+                    </button>
+
+                    <div class="notes-list" id="notesList">
+
+                    </div>
+
+                </div>
+
+                <!-- STUDY PROGRESS -->
+
+                <div class="card progress-card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Study Progress
+
+                    </h2>
+
+                    <div class="progress-circle">
+
+                        <svg width="180" height="180">
+
+                            <circle cx="90" cy="90" r="72" class="bg-circle" />
+
+                            <circle cx="90" cy="90" r="72" class="progress-ring" id="progressRing" />
+
+                        </svg>
+
+                        <div class="progress-value">
+
+                            <h1 id="progressNumber">
+
+                                72%
+
+                            </h1>
+
+                            <p>
+
+                                Completed
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="progress-stats">
+
+                        <div class="stat-box">
+                            <h3 id="studyTime">0m</h3>
+
+                            <p>
+
+                                Study Time
+
+                            </p>
+
+                        </div>
+
+                        <div class="stat-box">
+
+                            <h3 id="noteCount">
+
+                                0
+
+                            </h3>
+
+                            <p>
+
+                                Notes
+
+                            </p>
+
+                        </div>
+
+                        <div class="stat-box">
+
+                            <h3 id="pdfCount">
+                                0
+                            </h3>
+                            <p>
+
+                                PDF Files
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- STUDY MONITOR -->
+
+                    <div class="study-monitor">
+
+                        <div class="monitor-item">
+                            <span>Focus Level</span>
+                            <span id="focusLevel">0%</span>
+                        </div>
+
+                        <div class="monitor-bar">
+                            <div class="monitor-fill" id="focusBar" style="width:0%;"></div>
+                        </div>
+                        <br>
+
+                        <div class="monitor-item">
+                            <span>Task Completion</span>
+                            <span id="taskCompletion">0%</span>
+                        </div>
+
+                        <div class="monitor-bar">
+                            <div class="monitor-fill" id="taskBar" style="width:0%;"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TIMER -->
+
+    <div class="timer-wrapper">
+
+        <div class="timer-float">
+
+            <i class="fa-solid fa-clock"></i>
+
+        </div>
+
+        <div class="timer-popup">
+
+            <input type="text" id="timerInput" class="timer-input" placeholder="Enter Minutes" readonly>
+
+            <div class="timer-grid">
+
+                <button onclick="addTimerValue('1')">1</button>
+                <button onclick="addTimerValue('2')">2</button>
+                <button onclick="addTimerValue('3')">3</button>
+
+                <button onclick="addTimerValue('4')">4</button>
+                <button onclick="addTimerValue('5')">5</button>
+                <button onclick="addTimerValue('6')">6</button>
+
+                <button onclick="addTimerValue('7')">7</button>
+                <button onclick="addTimerValue('8')">8</button>
+                <button onclick="addTimerValue('9')">9</button>
+
+                <button onclick="clearTimer()">C</button>
+                <button onclick="addTimerValue('0')">0</button>
+                <button onclick="backspaceTimer()">⌫</button>
+
+            </div>
+
+            <div class="timer-display" id="timerDisplay">
+
+                25:00
+
+            </div>
+
+            <div class="timer-buttons">
+
+                <button onclick="setTimer()">
+
+                    Set
+
+                </button>
+
+                <button onclick="startTimer()">
+
+                    Start
+
+                </button>
+
+                <button onclick="pauseTimer()">
+
+                    Pause
+
+                </button>
+
+                <button onclick="resetTimer()">
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CALCULATOR -->
+
+    <div class="calc-wrapper">
+
+        <div class="calc-float">
+
+            <i class="fa-solid fa-calculator"></i>
+
+        </div>
+
+        <div class="calculator-popup">
+
+            <input type="text" id="calcScreen" class="calc-screen" readonly>
+
+            <div class="calc-grid">
+
+                <button onclick="press('7')">7</button>
+                <button onclick="press('8')">8</button>
+                <button onclick="press('9')">9</button>
+                <button onclick="press('/')">÷</button>
+
+                <button onclick="press('4')">4</button>
+                <button onclick="press('5')">5</button>
+                <button onclick="press('6')">6</button>
+                <button onclick="press('*')">×</button>
+
+                <button onclick="press('1')">1</button>
+                <button onclick="press('2')">2</button>
+                <button onclick="press('3')">3</button>
+                <button onclick="press('-')">−</button>
+
+                <button onclick="press('0')">0</button>
+                <button onclick="press('.')">.</button>
+                <button onclick="calculate()">=</button>
+                <button onclick="press('+')">+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* TIME */
+
+        function updateTime() {
+
+            const now =
+                new Date();
+
+            document.getElementById("time")
+                .innerText =
+                now.toLocaleTimeString();
+
+        }
+
+        setInterval(updateTime, 1000);
+
+        updateTime();
+
+        /* PDF */
+        function loadPDF(event) {
+
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            const fileURL = URL.createObjectURL(file);
+
+            document.getElementById("pdfViewer").src =
+                fileURL;
+
+            pdfFiles++;
+
+            document.getElementById("pdfCount").innerText =
+                pdfFiles;
+
+            alert("PDF Loaded Successfully");
+        }
+        function fullscreenPDF() {
+
+            document.getElementById("pdfViewer")
+                .requestFullscreen();
+        }
+
+        function removePDF() {
+
+            document.getElementById("pdfViewer")
+                .src = "";
+        }
+
+        /* NOTES */
+
+        function addNote() {
+
+            const input =
+                document.getElementById("noteInput");
+
+            const notesList =
+                document.getElementById("notesList");
+
+            if (input.value.trim() === "") {
+
+                alert("Enter note");
+
+                return;
+            }
+
+            const note =
+                document.createElement("div");
+
+            note.className =
+                "note";
+
+            note.innerHTML =
+
+                `
+<div class="note-toolbar">
+
+<button onclick="boldText(this)">
+<b>B</b>
+</button>
+
+<button onclick="editNote(this)">
+Edit
+</button>
+
+<button onclick="saveNote(this)">
+Save
+</button>
+
+<button onclick="deleteNote(this)">
+Delete
+</button>
+
+</div>
+
+<textarea readonly>${input.value}</textarea>`;
+
+            notesList.appendChild(note);
+
+            input.value = "";
+
+            document.getElementById("noteCount")
+                .innerText =
+                notesList.children.length;
+
+            updateProgress();
+            updateMonitor();
+        }
+
+        function boldText(button) {
+
+            const textarea =
+                button.parentElement.nextElementSibling;
+
+            textarea.style.fontWeight =
+                textarea.style.fontWeight ===
+                    "bold" ? "normal" : "bold";
+        }
+
+        function editNote(button) {
+
+            const textarea =
+                button.parentElement.nextElementSibling;
+
+            textarea.removeAttribute("readonly");
+        }
+
+        function saveNote(button) {
+
+            const textarea =
+                button.parentElement.nextElementSibling;
+
+            textarea.setAttribute(
+                "readonly",
+                true
+            );
+        }
+
+        function deleteNote(button) {
+
+            button.parentElement.parentElement.remove();
+
+            document.getElementById("noteCount")
+                .innerText =
+                document.getElementById("notesList")
+                    .children.length;
+
+            updateProgress();
+            updateMonitor();
+        }
+
+        /* PROGRESS */
+
+        /* PROGRESS */
+
+        const radius = 72;
+        const circumference = 2 * Math.PI * radius;
+
+        function updateProgress() {
+
+            const notes =
+                document.getElementById("notesList")
+                    .children.length;
+
+            let progress =
+                Math.min(notes * 10, 100);
+
+            document.getElementById("progressNumber")
+                .innerText = progress + "%";
+
+            document.getElementById("progressRing")
+                .style.strokeDashoffset =
+                circumference -
+                (progress / 100) * circumference;
+
+            localStorage.setItem(
+                "studynova_progress",
+                progress
+            );
+        }
+        window.onload = () => {
+
+            updateProgress();
+            updateMonitor();
+
+            startStudyTimeTracker();
+
+        };
+
+
+        function updateMonitor() {
+
+            const notes =
+                document.getElementById("notesList")
+                    .children.length;
+
+            let focus = Math.min(notes * 25, 100);
+            let task = Math.min(notes * 25, 100);
+            document.getElementById("focusLevel")
+                .innerText = focus + "%";
+
+            document.getElementById("taskCompletion")
+                .innerText = task + "%";
+
+            document.getElementById("focusBar")
+                .style.width = focus + "%";
+
+            document.getElementById("taskBar")
+                .style.width = task + "%";
+        }
+        function startStudyTimeTracker() {
+
+            setInterval(() => {
+
+                pageOpenSeconds++;
+
+                const hours =
+                    Math.floor(pageOpenSeconds / 3600);
+
+                const minutes =
+                    Math.floor((pageOpenSeconds % 3600) / 60);
+
+                document.getElementById("studyTime")
+                    .innerText =
+                    hours + "h " + minutes + "m";
+
+            }, 1000);
+
+        }
+        /* TIMER */
+        let pageOpenSeconds = 0;
+        let pdfFiles = 0;
+        let totalSeconds = 1500;
+
+        let countdown;
+
+        function updateTimer() {
+
+            const minutes =
+                Math.floor(totalSeconds / 60);
+
+            const seconds =
+                totalSeconds % 60;
+
+            document.getElementById("timerDisplay")
+                .innerText =
+
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function addTimerValue(value) {
+
+            document.getElementById("timerInput")
+                .value += value;
+        }
+
+        function clearTimer() {
+
+            document.getElementById("timerInput")
+                .value = "";
+        }
+
+        function backspaceTimer() {
+
+            let input =
+                document.getElementById("timerInput");
+
+            input.value =
+                input.value.slice(0, -1);
+        }
+
+        function setTimer() {
+
+            const minutes =
+                document.getElementById("timerInput")
+                    .value;
+
+            if (minutes === "" || minutes <= 0) {
+
+                return;
+            }
+
+            totalSeconds =
+                parseInt(minutes) * 60;
+
+            updateTimer();
+        }
+        function startTimer() {
+
+            clearInterval(countdown);
+
+            countdown = setInterval(() => {
+
+                if (totalSeconds > 0) {
+
+                    totalSeconds--;
+
+                    updateTimer();
+
+                } else {
+
+                    clearInterval(countdown);
+
+                }
+
+            }, 1000);
+
+        }
+
+        function pauseTimer() {
+
+            clearInterval(countdown);
+        }
+
+        function resetTimer() {
+
+            clearInterval(countdown);
+
+            totalSeconds = 1500;
+
+            updateTimer();
+        }
+
+        updateTimer();
+
+        /* CALCULATOR */
+
+        function press(value) {
+
+            document.getElementById("calcScreen")
+                .value += value;
+        }
+
+        function calculate() {
+
+            try {
+
+                document.getElementById("calcScreen")
+                    .value =
+
+                    eval(
+                        document.getElementById("calcScreen")
+                            .value
+                    );
+
+            }
+
+            catch {
+
+                alert("Invalid");
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

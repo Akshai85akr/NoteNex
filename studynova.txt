@@ -1,0 +1,8 @@
+Frontend    → HTML + CSS + JavaScript
+Hosting     → Vercel (Free)
+Database    → Supabase PostgreSQL
+Storage     → Supabase Storage
+Auth        → Supabase Auth
+
+
+databse passwor Akshai@2005AKR

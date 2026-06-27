@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NoteNex Event Finder</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            background:
+                linear-gradient(135deg,
+                    #020617,
+                    #0f172a,
+                    #1e1b4b);
+
+            color: white;
+
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+
+            width: 92%;
+            margin: auto;
+
+            padding: 40px 0;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 22px 35px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+
+            font-size: 34px;
+            font-weight: 800;
+
+            background:
+                linear-gradient(90deg,
+                    #60a5fa,
+                    #a855f7);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+
+            display: flex;
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+        .main-btn {
+
+            padding: 14px 22px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(90deg,
+                    #3b82f6,
+                    #a855f7);
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+
+            font-size: 70px;
+
+            margin-bottom: 15px;
+        }
+
+        .hero span {
+
+            background:
+                linear-gradient(90deg,
+                    #60a5fa,
+                    #a855f7);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+
+            max-width: 850px;
+
+            line-height: 34px;
+
+            opacity: 0.8;
+        }
+
+        /* FILTER */
+
+        .filters {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1fr;
+
+            gap: 18px;
+
+            margin-bottom: 40px;
+        }
+
+        .filters input,
+        .filters select {
+
+            padding: 18px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+        }
+
+        option {
+            background: #0f172a;
+        }
+
+        /* EVENTS */
+
+        .events-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(360px, 1fr));
+
+            gap: 30px;
+        }
+
+        .event-card {
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            border-radius: 30px;
+
+            overflow: hidden;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .event-card:hover {
+
+            transform:
+                translateY(-10px);
+
+            box-shadow:
+                0 0 35px rgba(99, 102, 241, 0.3);
+        }
+
+        .event-image {
+
+            width: 100%;
+            height: 220px;
+
+            object-fit: cover;
+        }
+
+        .event-content {
+
+            padding: 28px;
+        }
+
+        .event-content h2 {
+
+            font-size: 30px;
+
+            margin-bottom: 15px;
+        }
+
+        .event-content p {
+
+            line-height: 30px;
+
+            opacity: 0.8;
+
+            margin-bottom: 20px;
+        }
+
+        .detail {
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 12px;
+
+            opacity: 0.8;
+        }
+
+        .event-footer {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-top: 25px;
+        }
+
+        .footer-buttons {
+
+            display: flex;
+            gap: 10px;
+        }
+
+        .join-btn {
+
+            padding: 14px 22px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(90deg,
+                    #3b82f6,
+                    #a855f7);
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .save-btn {
+
+            width: 52px;
+            height: 52px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+        .countdown {
+
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            .filters {
+
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+
+                font-size: 50px;
+            }
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 20px;
+            }
+
+        }
+
+        .loader {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+        }
+
+        .loader div {
+            width: 18px;
+            height: 18px;
+            margin: 0 6px;
+            border-radius: 50%;
+            background: #60a5fa;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        .loader div:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loader div:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-15px);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+
+            NoteNex
+
+        </div>
+
+        <div class="nav-right">
+
+            <button class="main-btn" onclick="window.location.href='Ui.html'">
+                ← Back
+            </button>
+
+            <button class="main-btn" onclick="refreshEvents()">
+                🔄 Refresh
+            </button>
+
+            <button class="main-btn" onclick="window.location.href='createvent.html'">
+                Create Event
+            </button>
+
+            <button class="main-btn" onclick="window.location.href='eventsave.html'">
+                Saved Events
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <div class="hero">
+
+            <h1>
+
+                <span>Event Finder</span>
+
+            </h1>
+
+            <p>
+
+                Discover workshops, hackathons,
+                seminars and tech fests
+                happening across colleges.
+
+            </p>
+
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="filters">
+
+            <input type="text" placeholder="Search Event" id="eventSearch" onkeyup="filterEvents()">
+
+            <input type="text" id="departmentFilter" list="departmentList" placeholder="🏫 Select or Type Department"
+                onkeyup="filterEvents()">
+
+            <datalist id="departmentList">
+                <option value="computer science">
+                <option value="computer science and design">
+                <option value="artificial intelligence">
+                <option value="ai & data science">
+                <option value="electronics">
+                <option value="electronics and communication">
+                <option value="electrical">
+                <option value="mechanical">
+                <option value="civil">
+                <option value="information technology">
+                <option value="robotics">
+                <option value="biotechnology">
+                <option value="chemical">
+                <option value="aerospace">
+                <option value="architecture">
+            </datalist>
+            <input type="text" id="typeFilter" list="typeList" placeholder="🎯 Select or Type Event Type"
+                onkeyup="filterEvents()">
+
+            <datalist id="typeList">
+                <option value="hackathon">
+                <option value="workshop">
+                <option value="seminar">
+                <option value="webinar">
+                <option value="tech fest">
+                <option value="project expo">
+                <option value="coding contest">
+                <option value="bootcamp">
+                <option value="placement drive">
+                <option value="internship drive">
+                <option value="quiz competition">
+                <option value="paper presentation">
+                <option value="ideathon">
+                <option value="startup summit">
+                <option value="career fair">
+            </datalist>
+        </div>
+
+        <!-- EVENTS -->
+
+        <div class="events-grid" id="eventsGrid">
+
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script>
+        const eventsGrid =
+            document.getElementById("eventsGrid");
+        async function loadEvents() {
+
+            eventsGrid.innerHTML = `
+    <div class="loader">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    `;
+
+            const { data, error } =
+                await supabaseClient
+                    .from("events")
+                    .select("*")
+                    .order("created_at", {
+                        ascending: false
+                    });
+
+            if (error) {
+
+                console.log(error);
+                return;
+
+            }
+
+            window.allEvents = data;
+
+            eventsGrid.innerHTML = "";
+
+            data.forEach(event => {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "event-card";
+
+                card.setAttribute(
+                    "data-department",
+                    (event.department || "").toLowerCase()
+                );
+
+                card.setAttribute(
+                    "data-type",
+                    (event.type || "").toLowerCase()
+                );
+
+                card.innerHTML = `
+
+<img
+src="${event.image_url || 'https://via.placeholder.com/400x220?text=No+Image'}"
+class="event-image">
+
+<div class="event-content">
+<h2>${event.title}</h2>
+
+<p>${event.description}</p>
+
+<div class="detail">
+🏫 ${event.college}
+</div>
+
+<div class="detail">
+📍 ${event.location}
+</div>
+
+<div class="detail">
+📅 ${event.event_date}
+</div>
+<div class="detail">
+👥 ${event.participants} Participants
+</div>
+
+<div style="margin-top:20px;display:flex;gap:10px;">
+
+<button
+class="join-btn"
+onclick="
+if('${event.registration_link}')
+window.open('${event.registration_link}','_blank');
+else
+alert('Registration link not available');
+">
+Join Event
+</button>
+
+<button
+class="join-btn"
+onclick="viewImage('${event.image_url}')">
+👁 View Poster
+</button>
+<button class="save-btn"
+onclick="saveEventById(${event.id})">
+<i class="fa-solid fa-bookmark"></i>
+</button>
+</div>
+
+</div>
+`;
+                eventsGrid.appendChild(card);
+
+            });
+
+        }
+        async function refreshEvents() {
+
+            eventsGrid.innerHTML = `
+    <div class="loader">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    `;
+
+            await loadEvents();
+
+        }
+
+        function saveEvent(event) {
+
+            let savedEvents =
+                JSON.parse(
+                    localStorage.getItem("savedEvents")
+                ) || [];
+
+
+
+            savedEvents.push({
+
+                id: event.id,
+                title: event.title,
+                description: event.description,
+                location: event.location,
+                event_date: event.event_date,
+                participants: event.participants,
+                registration_link: event.registration_link,
+
+                image_url:
+                    event.image_url || ""
+
+            });
+
+            localStorage.setItem(
+                "savedEvents",
+                JSON.stringify(savedEvents)
+            );
+
+            alert("Event Saved Successfully ⭐");
+
+        }
+        /* FILTER */
+
+        function filterEvents() {
+
+            const search =
+                document.getElementById("eventSearch")
+                    .value.toLowerCase();
+
+            const department =
+                document.getElementById("departmentFilter")
+                    .value.toLowerCase().trim();
+
+            const type =
+                document.getElementById("typeFilter")
+                    .value.toLowerCase().trim();
+            const cards =
+                document.querySelectorAll(".event-card");
+
+            cards.forEach(card => {
+
+                const text =
+                    card.innerText.toLowerCase();
+
+                const cardDepartment =
+                    card.dataset.department;
+
+                const cardType =
+                    card.dataset.type;
+
+                const searchMatch =
+                    text.includes(search);
+
+                const departmentMatch =
+                    !department ||
+                    cardDepartment.includes(department);
+
+                const typeMatch =
+                    !type ||
+                    cardType.includes(type);
+                if (
+                    searchMatch &&
+                    departmentMatch &&
+                    typeMatch
+                ) {
+
+                    card.style.display =
+                        "block";
+                }
+
+                else {
+
+                    card.style.display =
+                        "none";
+                }
+
+            });
+
+        }
+        function viewImage(imageUrl) {
+
+            document.getElementById(
+                "modalImage"
+            ).src = imageUrl;
+
+            document.getElementById(
+                "imageModal"
+            ).style.display = "flex";
+
+        }
+
+        function closeImage() {
+
+            document.getElementById(
+                "imageModal"
+            ).style.display = "none";
+
+        }
+        document
+            .getElementById("departmentFilter")
+            .addEventListener("input", function () {
+
+                this.value =
+                    this.value.toUpperCase();
+
+            });
+
+        document
+            .getElementById("typeFilter")
+            .addEventListener("input", function () {
+
+                this.value =
+                    this.value.toUpperCase();
+
+            });
+
+        document
+            .getElementById("eventSearch")
+            .addEventListener("input", function () {
+
+                this.value =
+                    this.value.toUpperCase();
+
+            });
+        function saveEventById(id) {
+
+            const cardsData = window.allEvents || [];
+
+            const event =
+                cardsData.find(
+                    e => e.id == id
+                );
+
+            if (!event) {
+
+                alert("Event not found");
+                return;
+
+            }
+
+            let savedEvents =
+                JSON.parse(
+                    localStorage.getItem("savedEvents")
+                ) || [];
+
+            console.log("Saving:", event.id);
+
+            savedEvents.push({
+
+                id: event.id,
+                title: event.title,
+                description: event.description,
+                location: event.location,
+                event_date: event.event_date,
+                participants: event.participants,
+                registration_link: event.registration_link
+
+            });
+
+            localStorage.setItem(
+                "savedEvents",
+                JSON.stringify(savedEvents)
+            );
+
+            console.log(
+                JSON.parse(
+                    localStorage.getItem("savedEvents")
+                )
+            );
+
+            alert("Event Saved Successfully ⭐");
+
+        }
+        loadEvents();
+    </script>
+    <div id="imageModal" style="display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.9);
+            z-index:9999;
+            justify-content:center;
+            align-items:center;">
+
+        <span onclick="closeImage()" style="
+        position:absolute;
+        top:20px;
+        right:30px;
+        font-size:40px;
+        cursor:pointer;
+        color:white;">
+            &times;
+        </span>
+
+        <img id="modalImage" style="
+         max-width:90%;
+         max-height:90%;
+         border-radius:20px;">
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyNova AI OTP Verification</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 35%, #020617 100%);
+            position: relative;
+            perspective: 1400px;
+        }
+
+        /* BACKGROUND */
+        .bg-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.18));
+            animation: float 12s infinite ease-in-out;
+            filter: blur(3px);
+        }
+
+        .circle:nth-child(1) {
+            width: 320px;
+            height: 320px;
+            top: -120px;
+            left: -120px;
+        }
+
+        .circle:nth-child(2) {
+            width: 260px;
+            height: 260px;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 170px;
+            height: 170px;
+            top: 15%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-35px) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(360deg);
+            }
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* OTP BOX */
+        .otp-container {
+            position: relative;
+            z-index: 10;
+            width: 560px;
+            padding: 55px;
+            border-radius: 40px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            transform-style: preserve-3d;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.55), 0 0 50px rgba(59, 130, 246, 0.15), inset 0 0 30px rgba(255, 255, 255, 0.03);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .otp-container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1.5px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.7), rgba(139, 92, 246, 0.5), rgba(255, 255, 255, 0.08));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            pointer-events: none;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: rotateX(3deg) rotateY(-3deg) translateY(0px);
+            }
+
+            50% {
+                transform: rotateX(-3deg) rotateY(3deg) translateY(-12px);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #60a5fa, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(96, 165, 250, 0.25);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 46px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
+        }
+
+        .description {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* OTP BOXES */
+        .otp-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .otp-inputs input {
+            width: 65px;
+            height: 70px;
+            border: none;
+            outline: none;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.3s;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.02);
+        }
+
+        .otp-inputs input:focus {
+            border: 1px solid rgba(96, 165, 250, 0.6);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+        }
+
+        /* ERROR */
+        .error {
+            display: none;
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* BUTTON */
+        .verify-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: 0.3s;
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.35);
+        }
+
+        .verify-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 35px rgba(139, 92, 246, 0.4);
+        }
+
+        /* RESEND */
+        .resend {
+            margin-top: 28px;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        .resend a {
+            color: #8db7ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* BACK */
+        .back-link {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .back-link a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto;
+                padding: 20px;
+            }
+
+            .otp-container {
+                width: 100%;
+                max-width: 500px;
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            .logo {
+                font-size: 34px;
+            }
+
+            .otp-inputs {
+                gap: 8px;
+            }
+
+            .otp-inputs input {
+                width: 45px;
+                height: 55px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .otp-inputs input {
+                width: 40px;
+                height: 50px;
+                font-size: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <div class="bg-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="otp-container">
+
+        <div class="logo">StudyNova AI</div>
+
+        <h2>OTP VERIFY</h2>
+
+        <p class="description">
+            Enter the 6-digit verification code sent to your registered email address.
+        </p>
+
+        <div class="otp-inputs">
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-field">
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-field">
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-field">
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-field">
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-field">
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-field">
+        </div>
+
+        <div class="error" id="otpError"></div>
+
+        <button class="verify-btn" id="verifyBtn" onclick="verifyOTP()">
+            Verify OTP
+        </button>
+
+        <div class="resend">
+            Didn't receive OTP ?
+            <a href="#" id="resendBtn">Resend Code</a>
+        </div>
+
+        <div class="back-link">
+            <a href="register.html">← Back to Register</a>
+        </div>
+
+    </div>
+
+    <script type="module">
+
+        import { auth } from "./firebase-config.js";
+        import {
+            createUserWithEmailAndPassword,
+            updateProfile
+        }
+            from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
+
+        // Initialize EmailJS
+        emailjs.init("VOd5GUhG9C-NQ_WsJ");
+
+        // Resend OTP
+        document.getElementById("resendBtn")
+            .addEventListener("click", async (e) => {
+
+                e.preventDefault();
+
+                let email =
+                    localStorage.getItem("userEmail");
+                if (!email) {
+                    alert("Session expired. Please register again.");
+                    window.location.href = "register.html";
+                    return;
+                }
+
+                let newOTP =
+                    Math.floor(100000 + Math.random() * 900000);
+
+                localStorage.setItem(
+                    "studyNovaOTP",
+                    newOTP
+                );
+
+                try {
+
+                    await emailjs.send(
+                        "service_3y2keah",
+                        "template_386bsje",
+                        {
+                            email: email,
+                            otp: newOTP
+                        }
+                    );
+                    const resendBtn = document.getElementById("resendBtn");
+
+                    resendBtn.style.pointerEvents = "none";
+                    resendBtn.style.opacity = "0.5";
+                    resendBtn.textContent = "OTP Sent ✓";
+
+                    setTimeout(() => {
+                        resendBtn.style.pointerEvents = "auto";
+                        resendBtn.style.opacity = "1";
+                        resendBtn.textContent = "Resend Code";
+                    }, 30000);
+
+                } catch (error) {
+
+                    alert("Failed to send OTP");
+                    console.log(error);
+                }
+            });
+        const fields = document.querySelectorAll('.otp-field');
+
+        if (fields.length > 0) {
+            fields[0].focus();
+        }
+        const error = document.getElementById("otpError");
+
+        /* 1. AUTO-FOCUS BACK & FORTH FLOW */
+        fields.forEach((field, index) => {
+            field.addEventListener('input', (e) => {
+                // Remove non-numeric characters
+                field.value = field.value.replace(/\D/g, '');
+
+                // Move focus next if valid digit typed
+                if (field.value.length === 1 && index < fields.length - 1) {
+                    fields[index + 1].focus();
+                }
+            });
+
+            field.addEventListener('keydown', (e) => {
+                // Focus back on Backspace if empty
+                if (e.key === 'Backspace' && field.value.length === 0 && index > 0) {
+                    fields[index - 1].focus();
+                }
+            });
+        });
+
+        /* 2. VERIFICATION LOGIC */
+        window.verifyOTP = async function () {
+
+            const btn = document.getElementById("verifyBtn");
+
+            btn.disabled = true;
+            btn.innerText = "Verifying...";
+
+            error.style.display = "none";
+
+            // Reconstruct the 6 individual inputs into one single string
+            let enteredOTP = "";
+            fields.forEach(field => enteredOTP += field.value.trim());
+
+            const savedOTP = localStorage.getItem("studyNovaOTP");
+            const savedEmail = localStorage.getItem("userEmail");
+            const savedPassword = localStorage.getItem("userPassword");
+            if (!savedOTP || !savedEmail || !savedPassword) {
+                showError("Session expired. Please register again.");
+                btn.disabled = false;
+                btn.innerText = "Verify OTP";
+                return;
+            }
+
+            if (enteredOTP === "") {
+                showError("OTP is required");
+                btn.disabled = false;
+                btn.innerText = "Verify OTP";
+                return;
+            }
+
+            if (enteredOTP.length !== 6) {
+                showError("OTP must contain 6 digits");
+                btn.disabled = false;
+                btn.innerText = "Verify OTP";
+                return;
+            }
+
+            if (enteredOTP === savedOTP) {
+                try {
+                    // Finalize Firebase authentication creation
+                    const userCredential =
+                        await createUserWithEmailAndPassword(
+                            auth,
+                            savedEmail,
+                            savedPassword
+                        );
+
+                    await updateProfile(
+                        userCredential.user,
+                        {
+                            displayName:
+                                localStorage.getItem("userName")
+                        }
+                    );
+
+                    // Clear local storage metrics securely
+                    localStorage.removeItem("studyNovaOTP");
+                    localStorage.removeItem("userEmail");
+                    localStorage.removeItem("userPassword");
+
+                    // Success route path redirection
+                    localStorage.setItem(
+                        "username",
+                        localStorage.getItem("userName")
+                    );
+
+                    localStorage.setItem(
+                        "email",
+                        savedEmail
+                    );
+                    window.location.href = "index.html";
+                } catch (firebaseError) {
+                    if (firebaseError.code === "auth/email-already-in-use") {
+                        showError("Account already exists.");
+                    } else {
+                        showError(firebaseError.message);
+                    }
+
+                    btn.disabled = false;
+                    btn.innerText = "Verify OTP";
+                }
+            } else {
+
+                showError("Invalid OTP. Please check your entries.");
+
+                fields.forEach(field => {
+                    field.value = "";
+                });
+
+                if (fields.length > 0) {
+                    fields[0].focus();
+                }
+
+                btn.disabled = false;
+                btn.innerText = "Verify OTP";
+            }
+        }
+
+        function showError(msg) {
+            error.innerText = msg;
+            error.style.display = "block";
+        }
+    </script>
+</body>
+
+</html>

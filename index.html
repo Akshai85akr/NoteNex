@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyNova AI</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            overflow: hidden;
+
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(circle at top left,
+                    #1e1b4b 0%,
+                    #0f172a 35%,
+                    #020617 100%);
+
+            position: relative;
+
+            color: white;
+        }
+
+        /* BACKGROUND */
+
+        .bg-animation {
+
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            z-index: 0;
+        }
+
+        .circle {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(45deg,
+                    rgba(59, 130, 246, 0.22),
+                    rgba(139, 92, 246, 0.18));
+
+            animation:
+                float 12s infinite ease-in-out;
+
+            filter: blur(3px);
+        }
+
+        .circle:nth-child(1) {
+
+            width: 340px;
+            height: 340px;
+
+            top: -120px;
+            left: -120px;
+        }
+
+        .circle:nth-child(2) {
+
+            width: 260px;
+            height: 260px;
+
+            bottom: -100px;
+            right: -100px;
+
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+
+            width: 200px;
+            height: 200px;
+
+            top: 65%;
+            left: 15%;
+
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+
+            width: 180px;
+            height: 180px;
+
+            top: 12%;
+            right: 18%;
+
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+
+            0% {
+                transform:
+                    translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-35px) rotate(180deg);
+            }
+
+            100% {
+                transform:
+                    translateY(0px) rotate(360deg);
+            }
+        }
+
+        /* PARTICLES */
+
+        canvas {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            z-index: 1;
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+
+            position: relative;
+
+            z-index: 10;
+
+            width: 1200px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 50px;
+        }
+
+        /* LEFT SIDE */
+
+        .left-side {
+
+            width: 50%;
+        }
+
+        /* LOGO */
+
+        .logo {
+
+            font-size: 48px;
+            font-weight: 700;
+
+            margin-bottom: 25px;
+
+            background:
+                linear-gradient(45deg,
+                    #60a5fa,
+                    #8b5cf6);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* TITLE */
+
+        .title {
+
+            font-size: 78px;
+            font-weight: 700;
+
+            line-height: 92px;
+
+            margin-bottom: 30px;
+        }
+
+        .title span {
+
+            background:
+                linear-gradient(45deg,
+                    #60a5fa,
+                    #8b5cf6);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* DESCRIPTION */
+
+        .description {
+
+            font-size: 18px;
+
+            line-height: 36px;
+
+            color: #cbd5e1;
+
+            margin-bottom: 40px;
+
+            max-width: 600px;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+
+            display: flex;
+
+            gap: 20px;
+        }
+
+        .start-btn,
+        .explore-btn {
+
+            padding: 18px 35px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 18px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        /* START BUTTON */
+
+        .start-btn {
+
+            color: white;
+
+            background:
+                linear-gradient(90deg,
+                    #3b82f6,
+                    #8b5cf6);
+
+            box-shadow:
+                0 15px 35px rgba(59, 130, 246, 0.35);
+        }
+
+        .start-btn:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 0 35px rgba(139, 92, 246, 0.4);
+        }
+
+        /* EXPLORE BUTTON */
+
+        .explore-btn {
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .explore-btn:hover {
+
+            transform:
+                translateY(-5px);
+
+            background:
+                rgba(255, 255, 255, 0.08);
+        }
+
+        /* RIGHT SIDE */
+
+        .right-side {
+
+            width: 50%;
+
+            display: flex;
+            justify-content: center;
+        }
+
+        /* AI FEATURE BOX */
+
+        .ai-box {
+
+            position: relative;
+
+            width: 450px;
+            height: 450px;
+
+            border-radius: 40px;
+
+            background:
+                rgba(15, 23, 42, 0.72);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(25px);
+
+            padding: 40px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 45px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(59, 130, 246, 0.15),
+                inset 0 0 30px rgba(255, 255, 255, 0.03);
+
+            animation:
+                floatCard 6s ease-in-out infinite;
+        }
+
+        /* GLOW BORDER */
+
+        .ai-box::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            padding: 1.5px;
+
+            border-radius: 40px;
+
+            background:
+                linear-gradient(135deg,
+                    rgba(96, 165, 250, 0.7),
+                    rgba(139, 92, 246, 0.4),
+                    rgba(255, 255, 255, 0.08));
+
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+
+            -webkit-mask-composite: xor;
+
+            pointer-events: none;
+        }
+
+        @keyframes floatCard {
+
+            0% {
+                transform:
+                    rotateX(3deg) rotateY(-3deg) translateY(0px);
+            }
+
+            50% {
+                transform:
+                    rotateX(-3deg) rotateY(3deg) translateY(-12px);
+            }
+
+            100% {
+                transform:
+                    rotateX(3deg) rotateY(-3deg) translateY(0px);
+            }
+        }
+
+        /* AI ICON */
+
+        .ai-icon {
+
+            font-size: 70px;
+
+            margin-bottom: 30px;
+
+            background:
+                linear-gradient(45deg,
+                    #60a5fa,
+                    #8b5cf6);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* AI TITLE */
+
+        .ai-title {
+
+            font-size: 42px;
+            font-weight: 700;
+
+            margin-bottom: 20px;
+        }
+
+        /* AI DESCRIPTION */
+
+        .ai-description {
+
+            font-size: 17px;
+
+            line-height: 34px;
+
+            color: #cbd5e1;
+
+            margin-bottom: 35px;
+        }
+
+        /* FEATURES */
+
+        .features {
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+        .feature {
+
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+
+            font-size: 16px;
+
+            color: #e2e8f0;
+        }
+
+        .feature i {
+
+            color: #60a5fa;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1100px) {
+
+            .main-container {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 40px;
+            }
+
+            .left-side,
+            .right-side {
+
+                width: 100%;
+            }
+
+            .buttons {
+
+                justify-content: center;
+            }
+
+            .title {
+
+                font-size: 58px;
+                line-height: 72px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="bg-animation">
+
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <!-- MAIN -->
+
+    <div class="main-container">
+
+        <!-- LEFT -->
+
+        <div class="left-side">
+
+            <div class="logo">
+
+                StudyNova AI
+
+            </div>
+
+            <div class="title">
+
+                Future Of<br>
+                Smart <span>Learning</span>
+
+            </div>
+
+            <div class="description">
+
+                StudyNova AI is a futuristic AI powered
+                learning platform designed for students,
+                developers and creators. Explore smart
+                notes, AI coding tools, modern education
+                features and intelligent learning systems.
+
+            </div>
+
+            <div class="buttons">
+
+                <button class="start-btn" onclick="window.location.href='register.html'">
+
+                    Get Started
+
+                </button>
+
+                <a href="about.html">
+
+                    <button class="explore-btn">
+
+                        About Features
+
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="right-side">
+
+            <div class="ai-box">
+
+                <div class="ai-icon">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <div class="ai-title">
+
+                    AI Features
+
+                </div>
+
+                <div class="ai-description">
+
+                    Powerful AI tools for learning,
+                    coding, automation and smart
+                    education experiences.
+
+                </div>
+
+                <div class="features">
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        AI Coding Assistant
+
+                    </div>
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Smart Study Notes
+
+                    </div>
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Modern Dashboard UI
+
+                    </div>
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        AI Chat & Learning Tools
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* PARTICLES */
+
+        const canvas =
+            document.getElementById("canvas");
+
+        const ctx =
+            canvas.getContext("2d");
+
+        canvas.width =
+            window.innerWidth;
+
+        canvas.height =
+            window.innerHeight;
+
+        class Particle {
+
+            constructor() {
+
+                this.x =
+                    Math.random() * canvas.width;
+
+                this.y =
+                    Math.random() * canvas.height;
+
+                this.size =
+                    Math.random() * 2;
+
+                this.speed =
+                    Math.random() * 1.5;
+            }
+
+            update() {
+
+                this.y -= this.speed;
+
+                if (this.y < 0) {
+
+                    this.y =
+                        canvas.height;
+
+                    this.x =
+                        Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    this.x,
+                    this.y,
+                    this.size,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    "white";
+
+                ctx.shadowBlur =
+                    10;
+
+                ctx.shadowColor =
+                    "#60a5fa";
+
+                ctx.fill();
+            }
+        }
+
+        const particles = [];
+
+        for (let i = 0; i < 300; i++) {
+
+            particles.push(
+                new Particle()
+            );
+        }
+
+        function animate() {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            particles.forEach(p => {
+
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(
+                animate
+            );
+        }
+
+        animate();
+
+    </script>
+
+</body>
+
+</html>
